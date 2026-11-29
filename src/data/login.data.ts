@@ -8,3 +8,11 @@ export const authen_02 = {
     password:"HtHmD6hk!40",
     loginSuccessUrl:"https://e-commerce-dev.hoctest.com/wp-admin/"
 }
+
+export const authen_03 = {
+    wrongUsername:"random",
+    correctUsername:"admin",
+    radomPass:"random",
+    loginFailUrl:"https://e-commerce-dev.hoctest.com/wp-login.php",
+    lostPassUrl: "https://e-commerce-dev.hoctest.com/wp-login.php?action=lostpassword"
+}

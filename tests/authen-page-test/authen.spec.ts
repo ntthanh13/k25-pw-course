@@ -7,7 +7,7 @@ import { HomePage } from '../../src/pom/home.page';
 import { AdminPage } from '../../src/pom/admin.page';
 
 test.describe('Authentication Test Suite', async () => {
-    test('Verify UI trang authentication', async ({ page }) => {
+    test('AUTH_01: Verify UI trang authentication', async ({ page }) => {
         const loginPage = new LoginPage(page);
         let lostPassPage: LostPassPage;
         let devEcomPage: HomePage;
@@ -38,8 +38,8 @@ test.describe('Authentication Test Suite', async () => {
         });
 
     });
-    
-    testAuthen('Verify đăng nhập thành công với username và password đúng', async ({ loginPage }) => {
+
+    testAuthen('AUTH_02: Verify đăng nhập thành công với username và password đúng', async ({ loginPage }) => {
         let adminPage: AdminPage;
         // step 1
         await test.step('Điền thông tin username, password, click button login', async () => {
@@ -52,7 +52,40 @@ test.describe('Authentication Test Suite', async () => {
             await expect(adminPage.boxAtAGlanceLoc).toBeVisible();
             await expect(adminPage.boxActivityLoc).toBeVisible();
             await expect(adminPage.boxNewsLoc).toBeVisible();
-        })
+        });
+    });
 
+    testAuthen('AUTH_03: Verify đăng nhập không thành công', async ({ loginPage }) => {
+        // step 1
+        await test.step('Điền thông tin username không tồn tại, click button login', async () => {
+            const loginFail = await loginPage.loginFail(data.authen_03.wrongUsername, data.authen_03.radomPass);
+            // Verify            
+            // Đăng nhập không thành công, vẫn ở trang login.
+            const loginUrl = await loginPage.getPageUrl();
+            expect(loginUrl).toContain(data.authen_03.loginFailUrl);
+            // Hiển thị message lỗi
+            const wrongUsernameMess = `Error: The username ${data.authen_03.wrongUsername} is not registered on this site. If you are unsure of your username, try your email address instead.`;
+            expect(loginFail).toBe(wrongUsernameMess);
+        });
+        // step 2
+        await test.step('Điền thông tin username admin, password random, click button login', async () => {
+            // Khai báo page
+            let lostPassPage: LostPassPage;
+            // Mở lại login page để clear step trước
+            await loginPage.gotoLoginPage();
+            // Login fail
+            const loginFail = await loginPage.loginFail(data.authen_03.correctUsername, data.authen_03.radomPass);
+            // Verify            
+            // Đăng nhập không thành công, vẫn ở trang login.
+            const loginUrl = await loginPage.getPageUrl();
+            expect(loginUrl).toContain(data.authen_03.loginFailUrl);
+            // Hiển thị message lỗi
+            const wrongPassMess = `Error: The password you entered for the username ${data.authen_03.correctUsername} is incorrect. Lost your password?`;
+            expect(loginFail).toBe(wrongPassMess);
+            // Click "Lost your password?" chuyển hướng đến trang lost password
+            lostPassPage = await loginPage.clickLostPassInMessage();
+            const lostPassUrl = await lostPassPage.getPageUrl();
+            expect(lostPassUrl).toContain(data.authen_03.lostPassUrl);
+        });
     })
 });
