@@ -1,4 +1,4 @@
-export const product_001 = {
+export const product = {
     prodURL:"https://e-commerce-dev.betterbytesvn.com/product/fullstack-automation-qa-voi-playwright-typescript/",
     name:"FullStack Automation QA với Playwright Typescript",
     originPrice:"2.499.000",
