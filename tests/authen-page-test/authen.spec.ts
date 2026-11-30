@@ -28,13 +28,13 @@ test.describe('Authentication Test Suite', async () => {
             // - Lost your password: https://e-commerce-dev.hoctest.com/wp-login.php?action=lostpassword
             lostPassPage = await loginPage.clickLostPassword();
             const lostPassUrl = await lostPassPage.getPageUrl();
-            expect(lostPassUrl).toContain(data.authen_01.lostPassUrl);
+            expect(lostPassUrl).toContain(data.authen1.lostPassUrl);
 
             // - Go to E-Commerce (DEV): https://e-commerce-dev.hoctest.com/
             await loginPage.gotoLoginPage();
             devEcomPage = await loginPage.clickGoToEcomDev();
             const devEcomUrl = await devEcomPage.getHomeUrl();
-            expect(devEcomUrl).toContain(data.authen_01.ecomDevUrl);
+            expect(devEcomUrl).toContain(data.authen1.ecomDevUrl);
         });
 
     });
@@ -43,11 +43,11 @@ test.describe('Authentication Test Suite', async () => {
         let adminPage: AdminPage;
         // step 1
         await test.step('Điền thông tin username, password, click button login', async () => {
-            adminPage = await loginPage.loginSuccess(data.authen_02.username, data.authen_02.password);
+            adminPage = await loginPage.loginSuccess(data.authen2.username, data.authen2.password);
             // Verify
             // - Đăng nhập thành công, chuyển hướng tới https://e-commerce-dev.hoctest.com/wp-admin/
             const adminUrl = await adminPage.getPageUrl();
-            expect(adminUrl).toContain(data.authen_02.loginSuccessUrl);
+            expect(adminUrl).toContain(data.authen2.loginSuccessUrl);
             // - Trang dashboard hiển thị; có 3 block: "At a Glance", "Activity", "WordPress Events and News" hiển thị
             await expect(adminPage.boxAtAGlanceLoc).toBeVisible();
             await expect(adminPage.boxActivityLoc).toBeVisible();
@@ -58,13 +58,13 @@ test.describe('Authentication Test Suite', async () => {
     testAuthen('AUTH_03: Verify đăng nhập không thành công', async ({ loginPage }) => {
         // step 1
         await test.step('Điền thông tin username không tồn tại, click button login', async () => {
-            const loginFail = await loginPage.loginFail(data.authen_03.wrongUsername, data.authen_03.radomPass);
+            const loginFail = await loginPage.loginFail(data.authen3.wrongUsername, data.authen3.radomPass);
             // Verify            
             // Đăng nhập không thành công, vẫn ở trang login.
             const loginUrl = await loginPage.getPageUrl();
-            expect(loginUrl).toContain(data.authen_03.loginFailUrl);
+            expect(loginUrl).toContain(data.authen3.loginFailUrl);
             // Hiển thị message lỗi
-            const wrongUsernameMess = `Error: The username ${data.authen_03.wrongUsername} is not registered on this site. If you are unsure of your username, try your email address instead.`;
+            const wrongUsernameMess = `Error: The username ${data.authen3.wrongUsername} is not registered on this site. If you are unsure of your username, try your email address instead.`;
             expect(loginFail).toBe(wrongUsernameMess);
         });
         // step 2
@@ -74,18 +74,18 @@ test.describe('Authentication Test Suite', async () => {
             // Mở lại login page để clear step trước
             await loginPage.gotoLoginPage();
             // Login fail
-            const loginFail = await loginPage.loginFail(data.authen_03.correctUsername, data.authen_03.radomPass);
+            const loginFail = await loginPage.loginFail(data.authen3.correctUsername, data.authen3.radomPass);
             // Verify            
             // Đăng nhập không thành công, vẫn ở trang login.
             const loginUrl = await loginPage.getPageUrl();
-            expect(loginUrl).toContain(data.authen_03.loginFailUrl);
+            expect(loginUrl).toContain(data.authen3.loginFailUrl);
             // Hiển thị message lỗi
-            const wrongPassMess = `Error: The password you entered for the username ${data.authen_03.correctUsername} is incorrect. Lost your password?`;
+            const wrongPassMess = `Error: The password you entered for the username ${data.authen3.correctUsername} is incorrect. Lost your password?`;
             expect(loginFail).toBe(wrongPassMess);
             // Click "Lost your password?" chuyển hướng đến trang lost password
             lostPassPage = await loginPage.clickLostPassInMessage();
             const lostPassUrl = await lostPassPage.getPageUrl();
-            expect(lostPassUrl).toContain(data.authen_03.lostPassUrl);
+            expect(lostPassUrl).toContain(data.authen3.lostPassUrl);
         });
     })
 });

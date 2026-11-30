@@ -1,6 +1,6 @@
 import { Locator, Page } from "@playwright/test";
 import { CommonComponents } from "./common.components";
-import { product_001 } from "../data/product.data";
+import { product } from "../data/product.data";
 import { ProductPage } from "./product.page";
 
 export class HomePage extends CommonComponents {
@@ -21,7 +21,7 @@ export class HomePage extends CommonComponents {
         this.searchResultCountLoc = page.locator('//p[@class="woocommerce-result-count"]');
         this.searchResultItemListLoc = page.locator('//ul[@class="products columns-4"]/li');
         this.defaultListItemLoc = page.locator('//ul[@data-block-name="woocommerce/product-template"]/li');
-        this.product1Loc = page.getByRole('link', { name: product_001.name }).first();
+        this.product1Loc = page.getByRole('link', { name: product.name }).first();
     }
 
     // method
