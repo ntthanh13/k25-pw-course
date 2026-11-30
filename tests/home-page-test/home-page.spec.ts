@@ -4,7 +4,7 @@ import { home as homeData } from '../../src/data/home.data.ts';
 import { ProductPage } from '../../src/pom/product.page.ts';
 import { product } from '../../src/data/product.data.ts';
 
-test.describe('Home page test', async () => {
+test.describe('Home page test suite', async () => {
 
     test('HOME_001: Home visible verification', async ({ homePage }) => {
         // test steps

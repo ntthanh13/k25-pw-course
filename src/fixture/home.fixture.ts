@@ -1,10 +1,22 @@
 import { test as base } from '@playwright/test';
 import { HomePage } from '../pom/home.page';
 import { LoginPage } from '../pom/login.page';
+import { AdminPage } from '../pom/admin.page';
+import { account } from '../data/account.data';
 
 type MyFixture = {
     homePage: HomePage;
     loginPage: LoginPage;
+}
+
+// Su dung cho admin
+type AdminAccout = {
+    username: string;
+    password: string;
+}
+type AdminFixture = {
+    adminPage: AdminPage;
+    adminAccount: AdminAccout;
 }
 
 export const test = base.extend<MyFixture>({
@@ -31,5 +43,30 @@ export const testAuthen = base.extend<MyFixture>({
         await use(loginPage);
 
         // teardown
+    }
+});
+
+export const testAdmin = base.extend<AdminFixture>({
+    // option fixture co gia tri mac dinh 
+    adminAccount: [
+        {
+            username: account.username,
+            password: account.password
+        },
+        { option: true },
+    ],
+
+    adminPage: async ({ page, adminAccount }, use) => {
+        // setup
+        const loginPage = new LoginPage(page);
+        await loginPage.gotoLoginPage();
+        await loginPage.loginSuccess(adminAccount.username, adminAccount.password);
+        const adminPage = new AdminPage(page);
+
+        // use for run test
+        await use(adminPage);
+
+        // teardown
+        await adminPage.logout();
     }
 });
