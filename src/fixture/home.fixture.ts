@@ -2,7 +2,7 @@ import { test as base } from '@playwright/test';
 import { HomePage } from '../pom/home.page';
 import { LoginPage } from '../pom/login.page';
 import { AdminPage } from '../pom/admin.page';
-import { account } from '../data/account.data';
+import { getEnv } from '../utils/env';
 
 type MyFixture = {
     homePage: HomePage;
@@ -50,8 +50,8 @@ export const testAdmin = base.extend<AdminFixture>({
     // option fixture co gia tri mac dinh 
     adminAccount: [
         {
-            username: account.username,
-            password: account.password
+            username: getEnv('TEST_USERNAME'),
+            password: getEnv('TEST_PASSWORD')
         },
         { option: true },
     ],
@@ -67,6 +67,6 @@ export const testAdmin = base.extend<AdminFixture>({
         await use(adminPage);
 
         // teardown
-        await adminPage.logout();
+        // await adminPage.logout();
     }
 });

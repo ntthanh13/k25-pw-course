@@ -5,6 +5,7 @@ import { LoginPage } from '../../src/pom/login.page';
 import { LostPassPage } from '../../src/pom/lost-pass.page';
 import { HomePage } from '../../src/pom/home.page';
 import { AdminPage } from '../../src/pom/admin.page';
+import { getEnv } from '../../src/utils/env';
 
 test.describe('Authentication Test Suite', async () => {
     test('AUTH_01: Verify UI trang authentication', async ({ page }) => {
@@ -26,7 +27,7 @@ test.describe('Authentication Test Suite', async () => {
             await expect(loginPage.usernameInputLoc).toBeVisible();
             await expect(loginPage.passwordInputLoc).toBeVisible();
             await expect(loginPage.rememberMeCheckboxLoc).toBeVisible();
-            await expect(loginPage.loginBtnLoc).toBeVisible();
+            await expect(loginPage.loginBtnLoc).toBeEnabled();
             
             // Các link hiển thị chính xác, khi click vào navigate tới các page tương ứng:
             // - Register: https://e-commerce-dev.hoctest.com/wp-login.php?action=register => không có link register trong page
@@ -47,11 +48,13 @@ test.describe('Authentication Test Suite', async () => {
     testAuthen('AUTH_02: Verify đăng nhập thành công với username và password đúng', async ({ loginPage }) => {
         const caseData = data.authen2;
         let adminPage: AdminPage;
+        const username = getEnv('TEST_USERNAME');
+        const password = getEnv('TEST_PASSWORD');
 
         // step 1
         await test.step('Điền thông tin username, password, click button login', async () => {
             // Action
-            adminPage = await loginPage.loginSuccess(caseData.username, caseData.password);
+            adminPage = await loginPage.loginSuccess(username, password);
 
             // Verify
             // - Đăng nhập thành công, chuyển hướng tới https://e-commerce-dev.hoctest.com/wp-admin/
@@ -69,6 +72,7 @@ test.describe('Authentication Test Suite', async () => {
         // Khai báo
         const caseData = data.authen3;
         let lostPassPage: LostPassPage;
+        const correctUser = getEnv('TEST_ADMIN_USER')
 
         // step 1
         await test.step('Điền thông tin username không tồn tại, click button login', async () => {
@@ -91,7 +95,7 @@ test.describe('Authentication Test Suite', async () => {
             await loginPage.gotoLoginPage();
             
             // Action Login fail
-            const loginFail = await loginPage.loginFail(caseData.correctUsername, caseData.radomPass);
+            const loginFail = await loginPage.loginFail(correctUser, caseData.radomPass);
 
             // Verify            
             // Đăng nhập không thành công, vẫn ở trang login.
@@ -99,7 +103,7 @@ test.describe('Authentication Test Suite', async () => {
             expect(loginUrl).toContain(caseData.loginFailUrl);
 
             // Hiển thị message lỗi
-            const wrongPassMess = `Error: The password you entered for the username ${caseData.correctUsername} is incorrect. Lost your password?`;
+            const wrongPassMess = `Error: The password you entered for the username ${correctUser} is incorrect. Lost your password?`;
             expect(loginFail).toBe(wrongPassMess);
             
             // Click "Lost your password?" chuyển hướng đến trang lost password

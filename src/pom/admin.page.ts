@@ -1,5 +1,7 @@
 import { Locator, Page } from "@playwright/test";
 import { LoginPage } from "./login.page";
+import { AddProductPage } from "./add-product.page";
+import { link } from "node:fs";
 
 export class AdminPage {
     page: Page;
@@ -16,9 +18,9 @@ export class AdminPage {
         this.boxAtAGlanceLoc = this.page.locator('//div[@aria-label="At a Glance"]');
         this.boxActivityLoc = this.page.locator('//div[@aria-label="Activity"]');
         this.boxNewsLoc = this.page.locator('//div[@aria-label="WordPress Events and News"]');
-        this.myAccountLoc = this.page.locator('//li[@id="wp-admin-bar-my-account"]');
+        this.myAccountLoc = this.page.locator('//li[@id="wp-admin-bar-my-account"]/a/img');
         this.logoutBtnLoc = this.page.locator('li[@id="wp-admin-bar-logout"]');
-        this.productMenuLoc = this.page.locator('//a[@href="edit.php?post_type=product"]');
+        this.productMenuLoc = this.page.locator('//li[@id="menu-posts-product"]').getByRole('link', { name: "Products" });
         this.addProductBtnLoc = this.page.locator('//a[@href="https://ecom-dev.thuchanhtest.com/wp-admin/post-new.php?post_type=product"]');
     }
 
@@ -30,7 +32,11 @@ export class AdminPage {
         await this.logoutBtnLoc.click();
         return new LoginPage(this.page);
     }
-    async openProductPage(){
-        this.productMenuLoc.click();
+    async openProductPage() {
+        await this.productMenuLoc.click();
+    }
+    async addNewProduct() {
+        await this.addProductBtnLoc.click();
+        return new AddProductPage(this.page);
     }
 }
