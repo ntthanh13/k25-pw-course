@@ -13,7 +13,8 @@ export const product = {
 }
 
 export const newProduct = {
-    name: "TienThanh_K25: Full-stack Automation QA với Playwright TypeScript",
+    addProductUrl : "post-new.php?post_type=product",
+    prodName: "TienThanh_K25: Full-stack Automation QA với Playwright TypeScript",
     description: "Sản phẩm tạo từ code automation của học viên",
     type: ["Simple product", "virtual"],
     originPrice: "100",
