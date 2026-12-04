@@ -20,7 +20,7 @@ test.describe('Product management test suite', async () => {
             // URL của add product
             expect(await addNewProductPage.getPageUrl()).toContain(dataTest.addProductUrl);
             // Giao diện hiển thị có đầy đủ 11 khối UI
-            const blockUI = [
+            const uiBox = [
                 addNewProductPage.productNameLoc,
                 addNewProductPage.productDescBoxLoc,
                 addNewProductPage.productDataBoxLoc,
@@ -33,14 +33,45 @@ test.describe('Product management test suite', async () => {
                 addNewProductPage.brandsBoxLoc,
                 addNewProductPage.botigaBoxLoc,
             ];
-            for (const item of blockUI){
-                await expect.soft(item).toBeVisible();
-            }
+            for (const box of uiBox) {
+                await expect.soft(box).toBeVisible();
+            };
         });
 
         // step 2
         await test.step('Verify collapsible của các khối', async () => {
+            // Khai báo
+            // Lấy các box content cần verify collapse
+            const collapseBox = [
+                addNewProductPage.productDataBoxLoc,
+                addNewProductPage.shortDescBoxLoc,
+                // addNewProductPage.publishBoxLoc,
+                // addNewProductPage.productImageBoxLoc,
+                // addNewProductPage.productGalleryBoxLoc,
+                // addNewProductPage.categoriesBoxLoc,
+                // addNewProductPage.tagsBoxLoc,
+                // addNewProductPage.brandsBoxLoc,
+                addNewProductPage.botigaBoxLoc
+            ];
 
+            // Action
+            // Click vào các khối
+            for (const box of collapseBox) {
+                await addNewProductPage.clickCollapseBtn(box);
+            }
+
+            // Verify
+            // Content được collapse lại
+            for (const box of collapseBox) {
+                const boxContent = addNewProductPage.getBoxContent(box);
+                expect.soft(boxContent).toBeHidden();
+            }
+
+            // Click mở lại các khối
+            await addNewProductPage.page.waitForTimeout(2000);
+            for (const box of collapseBox) {
+                await addNewProductPage.clickCollapseBtn(box);
+            }
         });
 
         // step 3

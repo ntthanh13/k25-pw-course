@@ -20,7 +20,6 @@ export class AddProductPage {
         this.page = page;
         this.productNameLoc = this.page.locator('//div[@id="titlewrap"]').getByLabel("Product name");
         this.productDescBoxLoc = this.page.locator('//div[@id="postdivrich"]');
-        this.productDescBoxLoc = this.page.locator('//div[@id="postdivrich"]');
         this.productDataBoxLoc = this.page.locator('//div[@id="woocommerce-product-data"]');
         this.shortDescBoxLoc = this.page.locator('//div[@id="postexcerpt"]');
         this.publishBoxLoc = this.page.locator('//div[@id="submitdiv"]');
@@ -35,5 +34,12 @@ export class AddProductPage {
 
     async getPageUrl() {
         return this.page.url();
+    }
+    async clickCollapseBtn(box: Locator) {
+        const collapseBtn = box.locator('//button[@class="handlediv wp-tooltip__toggle"]');
+        await collapseBtn.click();
+    }
+    getBoxContent(box: Locator) {
+        return box.locator('//div[@class="inside"]');
     }
 }
