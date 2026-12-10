@@ -15,6 +15,10 @@ export class AddProductPage {
     brandsBoxLoc: Locator;
     botigaBoxLoc: Locator;
     publishBthLoc: Locator;
+    productDesInputLoc: Locator;
+    productTypeSelectorLoc: Locator;
+    productVirtualCheckboxLoc: Locator;
+    productDownloadableCheckboxLoc: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -30,8 +34,14 @@ export class AddProductPage {
         this.brandsBoxLoc = this.page.locator('//div[@id="product_branddiv"]');
         this.botigaBoxLoc = this.page.locator('//div[@id="botiga_metabox"]');
         this.publishBthLoc = this.page.locator('//input[@id="publish"]');
+        this.productDesInputLoc = this.page.locator('//div[@id="wp-content-editor-container"]').locator('//iframe[@id="content_ifr"]');
+        this.productTypeSelectorLoc = this.page.locator('//select[@id="product-type"]');
+        this.productVirtualCheckboxLoc = this.page.locator('//input[@id="_virtual"]');
+        this.productDownloadableCheckboxLoc = this.page.locator('//input[@id="_downloadable"]');
+
     }
 
+    // method
     async getPageUrl() {
         return this.page.url();
     }
@@ -41,5 +51,14 @@ export class AddProductPage {
     }
     getBoxContent(box: Locator) {
         return box.locator('//div[@class="inside"]');
+    }
+    getProductType() {
+        return this.productTypeSelectorLoc.innerText();
+    }
+    getProductDataTab(tabId: String) {
+        return this.page.locator(`//ul[contains(@class,"product_data_tabs")]//a[@href="#${tabId}"]`);
+    }
+    getProductDataPanel(tabId: String) {
+        return this.page.locator(`//div[@id="${tabId}"]`);
     }
 }
