@@ -1,4 +1,5 @@
 import { Locator, Page } from "@playwright/test";
+import { ProductPage } from "./product.page";
 
 
 export class AddProductPage {
@@ -19,6 +20,10 @@ export class AddProductPage {
     productTypeSelectorLoc: Locator;
     productVirtualCheckboxLoc: Locator;
     productDownloadableCheckboxLoc: Locator;
+    originPriceLoc: Locator;
+    salePriceLoc: Locator;
+    viewProductLinkLoc: Locator;
+    publishNotifyLoc: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -38,7 +43,10 @@ export class AddProductPage {
         this.productTypeSelectorLoc = this.page.locator('//select[@id="product-type"]');
         this.productVirtualCheckboxLoc = this.page.locator('//input[@id="_virtual"]');
         this.productDownloadableCheckboxLoc = this.page.locator('//input[@id="_downloadable"]');
-
+        this.originPriceLoc = this.page.locator('//input[@id="_regular_price"]');
+        this.salePriceLoc = this.page.locator('//input[@id="_sale_price"]');
+        this.viewProductLinkLoc = this.page.locator('//div[@id="message"]//a[contains(text(),"View Product")]');
+        this.publishNotifyLoc = this.page.locator('//div[@id="message"][contains(@class, "notice-success")]');
     }
 
     // method
@@ -60,5 +68,21 @@ export class AddProductPage {
     }
     getProductDataPanel(tabId: String) {
         return this.page.locator(`//div[@id="${tabId}"]`);
+    }
+    async fillProductInfor(name: string, description: string, originPrice: string, salePrice: string, virtual: boolean) {
+        await this.productNameLoc.fill(name);
+        await this.productDesInputLoc.fill(description);
+        await this.originPriceLoc.fill(originPrice);
+        await this.salePriceLoc.fill(salePrice);
+        if (virtual) {
+            await this.productVirtualCheckboxLoc.check();
+        }
+    }
+    async clickPublish(){
+        await this.publishBthLoc.click();
+    }
+    async clickViewProduct(){
+        await this.viewProductLinkLoc.click();
+        return new ProductPage(this.page);
     }
 }

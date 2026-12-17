@@ -2,6 +2,7 @@ import { testAdmin } from "../../src/fixture/home.fixture";
 import { test, expect } from "@playwright/test";
 import * as data from "../../src/data/product.data";
 import { AddProductPage } from "../../src/pom/add-product.page";
+import { ProductPage } from "../../src/pom/product.page";
 
 test.describe('Product management test suite', async () => {
     testAdmin('PRODUCT_01: Verify UI trang tạo sản phẩm', async ({ adminPage }) => {
@@ -43,6 +44,7 @@ test.describe('Product management test suite', async () => {
         // step 2
         await test.step('Verify collapsible của các khối', async () => {
             // Khai báo
+
             // Lấy các box content cần verify collapse
             const collapseBox = [
                 addProductPage.productDataBoxLoc,
@@ -120,28 +122,27 @@ test.describe('Product management test suite', async () => {
         });
     });
 
-    testAdmin('PRODUCT_02: Verify tạo và hiển thị thành công sản phẩm', async ({ adminPage, browser }) => {
+    testAdmin('PRODUCT_02: Verify tạo và hiển thị thành công sản phẩm', async ({ adminPage, context, page }) => {
         // Khai báo
         let addProductPage: AddProductPage;
+        let producPage: ProductPage;
         const newProduct = data.newProduct;
-        const productType = data.producType;
-
-        // Setup
-        test.beforeAll(async () => {
-            await adminPage.openProductPage();
-            await adminPage.addProductBtnLoc.waitFor({ state: "visible" });
-            addProductPage = await adminPage.addNewProduct();
-        });
-        // Teardown
-        test.afterAll(async () => { });
 
         // Step 1
-        await test.step("Tại trang product, click tạo product", async () => {
+        await test.step("Tại trang product, điền thông tin và click publish", async () => {
             // Khai báo
 
             // Action
+            // Vào trang product
+            await adminPage.openProductPage();
+            await adminPage.addProductBtnLoc.waitFor({ state: "visible" });
+            addProductPage = await adminPage.addNewProduct();
+            // Điền thông tin product và publish
+            await addProductPage.fillProductInfor(newProduct.prodName, newProduct.description, newProduct.originPrice, newProduct.salePrice, newProduct.virtual);
+            await addProductPage.clickPublish();
 
             // Verify
+            await expect(addProductPage.publishNotifyLoc).toContainText("Product published");
         });
 
         // Step 2
@@ -149,9 +150,12 @@ test.describe('Product management test suite', async () => {
             // Khai báo
 
             // Action
-
+            producPage = await addProductPage.clickViewProduct();
             // Verify
-
+            await expect(producPage.productNameLoc).toContainText(newProduct.prodName);
+            await expect(producPage.productDescriptionLoc).toContainText(newProduct.description);
+            await expect(producPage.originPriceLoc).toContainText(newProduct.originPrice);
+            await expect(producPage.salePriceLoc).toContainText(newProduct.salePrice);
         });
 
         // Step 3

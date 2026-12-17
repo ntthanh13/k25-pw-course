@@ -16,10 +16,9 @@ export const newProduct = {
     addProductUrl: "post-new.php?post_type=product",
     prodName: "TienThanh_K25: Full-stack Automation QA với Playwright TypeScript",
     description: "Sản phẩm tạo từ code automation của học viên",
-    type: ["Simple product", "virtual"],
+    virtual: true,
     originPrice: "100",
-    salePrice: "85",
-    currency: "$"
+    salePrice: "85"
 }
 
 export const producType = [

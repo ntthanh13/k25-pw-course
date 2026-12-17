@@ -16,7 +16,7 @@ export class HomePage extends CommonComponents {
     // constructor
     constructor(page: Page) {
         super(page);
-        this.homeUrl = "https://e-commerce-dev.hoctest.com/"
+        this.homeUrl = "https://ecom-dev.thuchanhtest.com/"
         this.searchResultHeaderLoc = page.locator('//header[@class="woocommerce-products-header"]');
         this.searchResultCountLoc = page.locator('//p[@class="woocommerce-result-count"]');
         this.searchResultItemListLoc = page.locator('//ul[@class="products columns-4"]/li');
