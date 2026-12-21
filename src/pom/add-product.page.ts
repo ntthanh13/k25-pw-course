@@ -16,6 +16,7 @@ export class AddProductPage {
     brandsBoxLoc: Locator;
     botigaBoxLoc: Locator;
     publishBthLoc: Locator;
+    productDesBoxLoc: Locator;
     productDesInputLoc: Locator;
     productTypeSelectorLoc: Locator;
     productVirtualCheckboxLoc: Locator;
@@ -25,6 +26,7 @@ export class AddProductPage {
     viewProductLinkLoc: Locator;
     publishNotifyLoc: Locator;
 
+    // Constructor
     constructor(page: Page) {
         this.page = page;
         this.productNameLoc = this.page.locator('//div[@id="titlewrap"]').getByLabel("Product name");
@@ -39,7 +41,8 @@ export class AddProductPage {
         this.brandsBoxLoc = this.page.locator('//div[@id="product_branddiv"]');
         this.botigaBoxLoc = this.page.locator('//div[@id="botiga_metabox"]');
         this.publishBthLoc = this.page.locator('//input[@id="publish"]');
-        this.productDesInputLoc = this.page.locator('//div[@id="wp-content-editor-container"]').locator('//iframe[@id="content_ifr"]');
+        this.productDesBoxLoc = this.page.locator('//div[@id="wp-content-editor-container"]');
+        this.productDesInputLoc = this.page.frameLocator('//iframe[@id="content_ifr"]').locator('//body[@id="tinymce"]');
         this.productTypeSelectorLoc = this.page.locator('//select[@id="product-type"]');
         this.productVirtualCheckboxLoc = this.page.locator('//input[@id="_virtual"]');
         this.productDownloadableCheckboxLoc = this.page.locator('//input[@id="_downloadable"]');
@@ -49,7 +52,7 @@ export class AddProductPage {
         this.publishNotifyLoc = this.page.locator('//div[@id="message"][contains(@class, "notice-success")]');
     }
 
-    // method
+    // Method
     async getPageUrl() {
         return this.page.url();
     }
@@ -78,11 +81,24 @@ export class AddProductPage {
             await this.productVirtualCheckboxLoc.check();
         }
     }
-    async clickPublish(){
+    async clickPublish() {
         await this.publishBthLoc.click();
     }
-    async clickViewProduct(){
+    async clickViewProduct() {
         await this.viewProductLinkLoc.click();
         return new ProductPage(this.page);
+    }
+    async expandAllBox() {
+        const closedBox = this.page.locator('//div[contains(@class,"postbox") and contains(@class,"closed")]');
+        let closedBoxCount = await closedBox.count();
+        // Nếu trong page có các box content bị đóng => mở tất cả
+        if (closedBoxCount > 0) {
+            while (closedBoxCount > 0) {
+                // Mở box đóng đầu tiên
+                await closedBox.first().locator('//button[@class="handlediv wp-tooltip__toggle"]').click();
+                // Đặt lại closedBoxCount sau khi mở 1 box
+                closedBoxCount = await closedBox.count();
+            }
+        }
     }
 }

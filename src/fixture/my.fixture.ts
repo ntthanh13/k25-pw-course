@@ -17,6 +17,7 @@ type AdminAccout = {
 type AdminFixture = {
     adminPage: AdminPage;
     adminAccount: AdminAccout;
+    cleanupProducts: string;
 }
 
 export const test = base.extend<MyFixture>({
@@ -67,6 +68,5 @@ export const testAdmin = base.extend<AdminFixture>({
         await use(adminPage);
 
         // teardown
-        // await adminPage.logout();
     }
 });

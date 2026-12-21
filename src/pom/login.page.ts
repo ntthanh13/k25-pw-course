@@ -16,6 +16,7 @@ export class LoginPage {
     loginErrorLoc: Locator;
     lostPassInMessLoc: Locator;
 
+    // Constructor
     constructor(page: Page) {
         this.page = page;
         this.loginUrl = "https://e-commerce-dev.hoctest.com/wp-admin";
@@ -30,6 +31,7 @@ export class LoginPage {
         this.lostPassInMessLoc = page.locator('//div[@class="notice notice-error"]').getByRole("link", { name: "Lost your password?" });
     }
 
+    // Method
     async gotoLoginPage() {
         await this.page.goto(this.loginUrl);
     }

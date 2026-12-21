@@ -1,6 +1,7 @@
 import { Locator, Page } from "@playwright/test";
 import { LoginPage } from "./login.page";
 import { AddProductPage } from "./add-product.page";
+import { ProductList } from "./product-list.page";
 
 export class AdminPage {
     page: Page;
@@ -12,6 +13,7 @@ export class AdminPage {
     productMenuLoc: Locator;
     addProductBtnLoc: Locator;
 
+    // Constructor
     constructor(page: Page) {
         this.page = page;
         this.boxAtAGlanceLoc = this.page.locator('//div[@aria-label="At a Glance"]');
@@ -23,6 +25,7 @@ export class AdminPage {
         this.addProductBtnLoc = this.page.locator('//div[@id="wpbody-content"]').getByRole('link', { name: "Add new product", exact: true });
     }
 
+    // Method
     async getPageUrl() {
         return this.page.url();
     }
@@ -31,8 +34,9 @@ export class AdminPage {
         await this.logoutBtnLoc.click();
         return new LoginPage(this.page);
     }
-    async openProductPage() {
+    async openProductListPage() {
         await this.productMenuLoc.click();
+        return new ProductList(this.page);
     }
     async addNewProduct() {
         await this.addProductBtnLoc.click();

@@ -1,18 +1,20 @@
 import { Page, Locator } from "@playwright/test";
 
-export class ProductManagement {
+export class ProductList {
     page: Page;
-    productListLoc: Locator;
+    productListTableLoc: Locator;
 
+    // Constructor
     constructor(page: Page) {
         this.page = page;
-        this.productListLoc = this.page.locator('//tbody[@id="the-list"]');
+        this.productListTableLoc = this.page.locator('//tbody[@id="the-list"]');
     }
 
     // Method
     getProductRow(productName: string) {
-        return this.page.locator(`//tr[contains(@class,"type-product")][.//a[@class="row-title"][contains(normalize-space(), "${productName}")]]`);
+        return this.page.locator(`//tr[contains(@class,"type-product")][.//a[@class="row-title"][contains(normalize-space(), "${productName}")]]`).first();
     }
+
     async moveProductToTrash(productName: string) {
         const row = this.getProductRow(productName);
         await row.hover();

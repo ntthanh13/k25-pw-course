@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import { test } from '../../src/fixture/home.fixture.ts'
+import { test } from '../../src/fixture/my.fixture.ts'
 import { home as homeData } from '../../src/data/home.data.ts';
 import { ProductPage } from '../../src/pom/product.page.ts';
 import { product } from '../../src/data/product.data.ts';
@@ -67,7 +67,7 @@ test.describe('Home page test suite', async () => {
             await expect(productPage.productNameLoc).toHaveText(product.name);
             await expect(productPage.originPriceLoc).toContainText(product.originPrice)
             await expect(productPage.salePriceLoc).toContainText(product.salePrice);
-            await expect(productPage.productDescriptionLoc).toHaveText(product.description);
+            await expect(productPage.productShortDesLoc).toHaveText(product.description);
             await expect(productPage.btnAddToCartLoc).toBeVisible();
         });
 

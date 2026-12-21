@@ -1,8 +1,8 @@
 export const product = {
     prodURL: "https://e-commerce-dev.betterbytesvn.com/product/fullstack-automation-qa-voi-playwright-typescript/",
     name: "FullStack Automation QA với Playwright Typescript",
-    originPrice: "2.499.000",
-    salePrice: "1.749.000",
+    originPrice: "100",
+    salePrice: "70",
     description: "Khoá học automation test từ chưa biết gì, với Playwright TypeScript",
     noReview: "There are no reviews yet",
     yourRating: 5,

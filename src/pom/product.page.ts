@@ -5,9 +5,10 @@ export class ProductPage extends CommonComponents {
     productNameLoc: Locator;
     originPriceLoc: Locator;
     salePriceLoc: Locator;
-    productDescriptionLoc: Locator;
+    productShortDesLoc: Locator;
     btnAddToCartLoc: Locator;
     tabDescriptionLoc: Locator;
+    productDesLoc: Locator;
     tabReviewLoc: Locator;
     reviewFormLoc: Locator;
     yourRatingLoc: Locator;
@@ -22,14 +23,16 @@ export class ProductPage extends CommonComponents {
     star4Loc: Locator;
     star5Loc: Locator;
     commentTextLoc: Locator;
-    //
+
+    // Constructor
     constructor(page: Page) {
         super(page);
         this.productNameLoc = page.locator('//h1[@class="product_title entry-title"]');
         this.originPriceLoc = page.locator('//p[@class="price"]/del/span');
         this.salePriceLoc = page.locator('//p[@class="price"]/ins/span');
-        this.productDescriptionLoc = page.locator('//div[@class="woocommerce-product-details__short-description"]');
+        this.productShortDesLoc = page.locator('//div[@class="woocommerce-product-details__short-description"]');
         this.tabDescriptionLoc = page.locator('//a[@href="#tab-description"]');
+        this.productDesLoc = page.locator('//div[@id="tab-description"]');
         this.tabReviewLoc = page.locator('//a[@href="#tab-reviews"]');
         this.btnAddToCartLoc = page.locator('//button[@name="add-to-cart"]');
         this.reviewFormLoc = page.locator('//div[@id="reviews"]');
